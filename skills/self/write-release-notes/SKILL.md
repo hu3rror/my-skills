@@ -24,6 +24,7 @@ description: "Write GitHub Release notes for a just-tagged version and fill them
 
 ### 2. 分类整理
 **完成判据**:每条都对读者成立(不是文件名/函数名堆砌);Breaking Changes 写了迁移方法;空分类已删。
+**覆盖核对**:素材里的每条提交和 PR 都有归属——进某个分类,或明确判为读者无感并写明理由;对不上的回上面补,不留成"没提"。
 - 按 guide 的结构模板分类(Features / Fixes / Docs & Chore / Breaking Changes)。
 - 亮点段用一两句话说清"这个版本对读者来说变了什么",不是改了哪些代码。
 - 修 bug 条目写清之前症状,让读者能判断是不是自己遇到的那个。

@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Spawn `comment-sicko` for an independent pass, then judge its report and fix. Reviewer and fixer stay separate so the audit has a second pair of eyes.
 
+The target is a scope where every surviving comment saves itself on the closed keep-list; the before → after count is the evidence.
+
 ## Scope
 
 Use the caller's files or diff. Otherwise use the current diff against the base branch, default `main`, including the working tree.
@@ -26,6 +28,7 @@ Use the caller's files or diff. Otherwise use the current diff against the base 
 3. Fix trivial accepted flags directly: delete a dead path, drop a parameter, use the real API. When a fix needs a shape, consult `codebase-design` once for the accepted set and surrounding code, and stop at the sketch — it shapes, step 4 implements.
 4. Implement the smallest root-cause fix in scope and remove every named workaround. If the root cause is out of scope, land the smallest in-scope fix and report the rest open. The fence stays where it is.
 5. Constraint comments (`do not remove`, `do not change wording`, `talk to X before changing`) survive when they are about things we cannot change. Offer the cheapest encoding — type, runtime check, test, CI lint — and wait for approval: approved, encode then delete; otherwise delete, report the constraint open, and sketch the out-of-scope work.
-6. Rerun the tests your fixes touch (steps 3–4), then report the deletion count, restored comments, reruns, design sketch, fixes, encoding offers, encodings, unenforced constraints, and other open work.
+6. Re-audit the result: run `comment-sicko` once more over the final diff. A finding that survives the fix pass means the run is not done — fix it and re-audit. Done when that pass reports no must-die comment and the tests your fixes touch are green.
+7. Report the comment count (before → after), restored comments, re-audits, design sketch, fixes, encoding offers, encodings, unenforced constraints, and other open work.
 
 Prerequisite: a sub-agent tool. In pi, `pi-matt-subagent`'s `subagent` tool with the bundled `comment-sicko` and `fact-finder` roles.

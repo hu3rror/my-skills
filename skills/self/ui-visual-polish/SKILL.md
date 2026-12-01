@@ -51,4 +51,6 @@ Apply these rules when refining an interface. Prefer subtraction and restraint. 
 
 ## Completion
 
-Every modified surface must satisfy the rules above. Report the changes made.
+Every rule above holds on the final surface, and the report proves it with counts, not adjectives: how many distinct font sizes the surface uses (≤3), which transitions it runs (default zero; otherwise `ease-out` 250ms), each color's Radix scale step, and what was removed. A count outside its bound is not done.
+
+Report subtraction first: what disappeared, then what changed.

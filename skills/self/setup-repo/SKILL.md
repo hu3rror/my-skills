@@ -55,7 +55,7 @@ Present a single draft covering everything: the `## Agent skills` block, the `do
 
 ### 6. Done
 
-Report what was written and where. The primitives remain available on their own when only part of the setup is wanted (e.g. `setup-matt-pocock-skills` alone for a throwaway repo).
+Report what was written and where as a file list, then every question you had to ask with the evidence that forced it. A question outside step 3's allowance is a defaults bug: report it. The primitives remain available on their own when only part of the setup is wanted (e.g. `setup-matt-pocock-skills` alone for a throwaway repo).
 
 ## Out of scope
 
