@@ -19,9 +19,9 @@ A handoff is only safe when the incoming agent stops to align before working; an
 ```diff
 --- a/skills/productivity/handoff/SKILL.md
 +++ b/skills/productivity/handoff/SKILL.md
-@@ -7,7 +7,11 @@ disable-model-invocation: true
+@@ -9,7 +9,11 @@ Write a handoff document summarising the current conversation so a fresh agent c
  
- Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace.
+ Start the document with the date and time you wrote it, and tell the next agent that every claim was true then but may have moved on: check any state (branches, PRs, issues) before acting on it.
  
 -Include a "suggested skills" section in the document, naming which skills the next agent should call the Skill tool for.
 +Open the document with a handover preamble addressed to the next agent, worded to force an alignment stop before any work:
@@ -32,5 +32,4 @@ A handoff is only safe when the incoming agent stops to align before working; an
  
  Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
  
-
 ```

@@ -23,11 +23,10 @@ comment audit and the code review stay separate passes with separate concerns.
 ```diff
 --- a/skills/engineering/implement/SKILL.md
 +++ b/skills/engineering/implement/SKILL.md
-@@ -14,5 +14,5 @@ Run typechecking regularly, single test files regularly, and the full test suite
- Run typechecking regularly, single test files regularly, and the full test suite once at the end.
+@@ -15,4 +15,4 @@ Run typechecking regularly, single test files regularly, and the full test suite
  
--Once done, load the "code-review" skill (read its SKILL.md) to review the work.
-+Once done, load the "no-comments" skill (read its SKILL.md), then load the "code-review" skill (read its SKILL.md) to review the work.
+ Once done, commit your work to the current branch.
  
- Commit your work to the current branch.
+-Then load the "code-review" skill (read its SKILL.md) to review the work. Commit any fixes on top.
++Then load the "no-comments" skill (read its SKILL.md), then load the "code-review" skill (read its SKILL.md) to review the work. Commit any fixes on top.
 ```

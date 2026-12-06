@@ -32,7 +32,7 @@ teaches is the shape it wants.
 ```diff
 --- a/skills/productivity/grilling/SKILL.md
 +++ b/skills/productivity/grilling/SKILL.md
-@@ -9,19 +9,23 @@
+@@ -9,19 +9,23 @@ Work the tree in **rounds**. The **frontier** is every decision whose prerequisi
  
  Format a round like so:
  

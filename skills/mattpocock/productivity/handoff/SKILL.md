@@ -7,6 +7,8 @@ disable-model-invocation: true
 
 Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the OS temp directory, resolved explicitly (`$env:TEMP` on Windows; `$TMPDIR`, else `/tmp`, on Linux / WSL / macOS) - not the current workspace. A bare `/tmp/...` path reaching a Windows-native tool (node, python, pi's `write`) resolves to `C:\tmp\...` instead, so pass the resolved absolute path on Windows.
 
+Start the document with the date and time you wrote it, and tell the next agent that every claim was true then but may have moved on: check any state (branches, PRs, issues) before acting on it.
+
 Report the document's path back to the user as a copy-paste-ready pi `@` mention: one leading `@`, the absolute path with forward slashes, wrapped in double quotes, and nothing else on that line. Example: `@"C:/path/to/handoff-xyz.md"` on Windows (the `%TEMP%` directory, e.g. under `AppData/Local/Temp`); `@"/tmp/handoff-xyz.md"` elsewhere.
 
 The quotes are load-bearing, not decoration: in pi's prompt editor, `@` opens a fuzzy file-completion popup, and pressing Enter while it is open applies the popup's top suggestion instead of sending. An unquoted or backslash-slashed Windows path after `@` becomes one long completion token that the popup clobbers on Enter. The quoted form (`@"..."`) ends the token at the closing quote, so no popup ever opens and the pasted path survives verbatim. Keep the closing quote last on its line - a `.` or `/` after it starts a new completion prefix.
