@@ -770,8 +770,9 @@ function catFile(cloneDir, rev) {
   return spawnSync("git", ["-C", cloneDir, "cat-file", "blob", rev]);
 }
 
-// Run git's native three-way file merge. Exit 0 = clean, 1 = conflict,
-// anything else = a git failure. `diff3` only changes the conflict-marker
+// Run git's native three-way file merge. Exit 0 = clean, 1–127 = the conflict
+// count (git truncates above 127), anything else = a git failure (fatal errors
+// exit 255). `diff3` only changes the conflict-marker
 // style (base view added). Output stays raw bytes (no encoding option).
 export function runMergeFile(oursAbs, baseAbs, theirsAbs, diff3 = false) {
   const args = ["merge-file", "-p"];
@@ -840,7 +841,7 @@ export function patchLinesEqual(a, b) {
 // (Buffer.from normalizes string fixtures in tests); nothing is decoded, so
 // two different invalid-UTF-8 sequences can't compare equal.
 export function decideVerdict({ clean, status, ours, theirs, oldLines, newLines }) {
-  if (!clean) return status === 1 ? "conflict" : "error";
+  if (!clean) return status >= 1 && status <= 127 ? "conflict" : "error";
   if (Buffer.from(ours).equals(Buffer.from(theirs))) return "adopted";
   return patchLinesEqual(oldLines, newLines) ? "merged" : "reshaped";
 }

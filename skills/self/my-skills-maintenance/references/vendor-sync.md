@@ -67,7 +67,8 @@ verdicts (also in `MERGE_SUMMARY=`):
   upstream HEAD); nothing was written. Restate the record in step 4 via
   `patch-record.md`: the patch is no longer a deviation, so a diff-verified
   record no longer holds.
-- **conflict** — `git merge-file` exit 1. Nothing was written. Both sides and
+- **conflict** — `git merge-file` exits 1–127, the exit code being the
+  conflict count (git truncates above 127). Nothing was written. Both sides and
   the marked merged content (`merged.diff3`, base view included) are in the
   reported temp dir. Show the user the marked hunks (ours vs theirs) and the
   record; resolve with them.

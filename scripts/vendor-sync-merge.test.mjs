@@ -242,15 +242,11 @@ test("decideVerdict: clean merge, local copy equals upstream HEAD -> adopted", (
   assert.equal(verdict, "adopted");
 });
 
-test("decideVerdict: merge-file exit 1 -> conflict, any other failure -> error", () => {
-  assert.equal(
-    decideVerdict({ clean: false, status: 1, ours: Buffer.alloc(0), theirs: Buffer.alloc(0), oldLines: [], newLines: [] }),
-    "conflict",
-  );
-  assert.equal(
-    decideVerdict({ clean: false, status: 128, ours: Buffer.alloc(0), theirs: Buffer.alloc(0), oldLines: [], newLines: [] }),
-    "error",
-  );
+test("decideVerdict: merge-file conflict count 1..127 -> conflict, any other failure -> error", () => {
+  const v = (status) =>
+    decideVerdict({ clean: false, status, ours: Buffer.alloc(0), theirs: Buffer.alloc(0), oldLines: [], newLines: [] });
+  for (const status of [1, 2, 127]) assert.equal(v(status), "conflict");
+  for (const status of [128, 255]) assert.equal(v(status), "error");
 });
 
 // --- integration: mergeSource against a fixture repo -------------------------
