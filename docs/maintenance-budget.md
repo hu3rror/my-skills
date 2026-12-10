@@ -60,11 +60,11 @@ it replaces, including the prep that already serves it.
 - #23 rehoming (`c9715dd`): `vendor-sync.mjs` 482 → 797 (+315), `vendor-sync.test.mjs` 188 → 230 (+42);
 - #24 merge subcommand (`4db8749`): `vendor-sync-merge.test.mjs` (+352).
 
-**Budget rule**: total script lines (code + tests) ≤ **5217** (re-measured at
+**Budget rule**: total script lines (code + tests) ≤ **5244** (re-measured at
 the 2026-10-06 migration, formerly 3059 — see the re-measurement note above;
 raised from 4101 on 2026-10-07 for the ADR-0009 repo-location guard, from
 4327 on 2026-10-12 for the overlapping-hunk guard, and from 4407 on
-2026-10-19 for the patch-manifest HTML report, from 5115 on 2026-10-22 for the defaultLock XDG lock-path fix, and from 5144 on 2026-10-29 for the ste-zh onboarding, and from 5155 on 2026-11-13 for the externally-managed store-skill exclusion — see the notes below).
+2026-10-19 for the patch-manifest HTML report, from 5115 on 2026-10-22 for the defaultLock XDG lock-path fix, and from 5144 on 2026-10-29 for the ste-zh onboarding, and from 5155 on 2026-11-13 for the externally-managed store-skill exclusion, and from 5217 on 2026-12-10 for file-level exclusions — see the notes below).
 Bumping it is a **deliberate, documented act** (date + reason here and in the
 guard).
 
@@ -118,6 +118,19 @@ separately in the report. Tests (+33) are the classification/report case and
 the CLI exit-0 case in `consolidate-strays.test.mjs`, plus the two totals
 assertions updated for the new counter. Recorded per the bump rule (value
 raised in the guard test; date + reason here).
+
+### File-level exclusions (2026-12-10)
+
+Budget raised to **5244** (+27 over 5217) for file-level exclusions in
+`vendor-sync.mjs`: a skill root now carries its upstream-relative path, and
+`enumerateManaged()` leaves a file named in `vendor/<source>.json` `exclusions`
+out of the copy set and reports it separately, so the sync neither re-copies an
+omitted file nor calls it removed upstream. Tests (+15) are the
+`upstreamRel` assertion in `vendor-sync.test.mjs` and the
+omit-instead-of-copy case. Motivation: `ste-zh`'s 850 KB README badge,
+`docs/star-please.png` — omitted from the distribution, with the badge line
+dropped by the `ste-zh.readme-drop-star-badge` patch record. Recorded per the
+bump rule (value raised in the guard test; date + reason here).
 
 ### ste-zh onboarding (2026-10-29)
 

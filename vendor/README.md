@@ -22,7 +22,7 @@ would unprotect a patch).
 | `repo` | yes | Upstream GitHub repo, `owner/repo`. Also the pins-map key the script uses. |
 | `url` | yes | Clone URL (or repo URL for a manual fork). |
 | `pin` | yes | Pinned upstream commit — the diff baseline the A-class patch rows verify against, and what lets the freshness check tell "upstream changed a patched file" (pending) from "our patch makes it differ" (current). |
-| `exclusions` | no | Array of `{ path, reason }`: upstream-repo-relative paths the sync skips silently (curation, not drift — they never surface as pending updates). |
+| `exclusions` | no | Array of `{ path, reason }`: upstream-repo-relative paths (a file or a directory) the sync skips silently (curation, not drift — they never surface as pending updates). |
 | `releaseRepo` | no | Repo whose latest release feeds the freshness check's per-source release line (release-tracked upstreams). |
 | `kind` | no | `manual-fork` for a source the sync does not manage (`awesome-copilot`). Omit for synced sources. |
 | `note` | no | Free-text provenance/rationale (why the pin exists, why a source is special). |
@@ -33,9 +33,9 @@ would unprotect a patch).
 |---|---|---|
 | `mattpocock.json` | [mattpocock/skills](https://github.com/mattpocock/skills) | vendored; 4 excluded paths; release-tracked |
 | `kill-ai-slop.json` | [yetone/kill-ai-slop](https://github.com/yetone/kill-ai-slop) | vendored |
-| `cloudflare.json` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | vendored; 1 patch (disable-model-invocation) |
+| `cloudflare.json` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | vendored; 2 patches (disable-model-invocation, portable test fixture) |
 | `awesome-copilot.json` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | manual fork, **not** in `vendor-sync.mjs` `SOURCES`; pin kept for provenance and the #10 diff baseline |
-| `ste-zh.json` | [dualface/ste-zh](https://github.com/dualface/ste-zh) | vendored; 3 patches (disable-model-invocation, AGENTS.md compat note, description rewrite); upstream root = skill root |
+| `ste-zh.json` | [dualface/ste-zh](https://github.com/dualface/ste-zh) | vendored; 1 excluded file (850 KB README badge); 5 patches (activation scope, README activation scope, README badge, AGENTS.md compat note, description rewrite); upstream root = skill root |
 
 `skills/self/` has no meta file: self-authored skills have no upstream, and
 their provenance travels in the per-patch records instead.

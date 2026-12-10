@@ -12,6 +12,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, sep } from "node:path";
 import { tmpdir } from "node:os";
 import {
+  enumerateManaged,
   isExcludedUpstreamPath,
   loadSourceMeta,
   mattpocockSkillRoots,
@@ -192,6 +193,7 @@ test("mattpocockSkillRoots maps every root when nothing is excluded", () => {
       "skills/mattpocock/in-progress/loop-me",
       "skills/mattpocock/productivity/grilling",
     ]);
+    assert.equal(mattpocockSkillRoots(root, []).find((r) => r.targetRel.endsWith("grilling")).upstreamRel, "skills/productivity/grilling");
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -225,4 +227,21 @@ test("patchedNeedsMerge compares bytes, not decoded strings", () => {
   // String fixtures keep working through Buffer.from normalization.
   assert.equal(patchedNeedsMerge("same", "same", true), false);
   assert.equal(patchedNeedsMerge("old", "new", false), true);
+});
+
+test("enumerateManaged omits a file-level exclusion instead of copying or reporting it", () => {
+  const root = mkdtempSync(join(tmpdir(), "managed-"));
+  try {
+    makeTree(root, { "SKILL.md": "s", "docs/badge.png": "png" });
+    const source = {
+      repo: "fixture/root",
+      skillRoots: () => [{ upstreamDir: root, targetRel: "skills/fixture", upstreamRel: "" }],
+    };
+    const excluded = new Map([["fixture/root", ["docs/badge.png"]]]);
+    const { managed, excludedTargets } = enumerateManaged(source, excluded, root);
+    assert.deepEqual([...managed.keys()], ["skills/fixture/SKILL.md"]);
+    assert.deepEqual([...excludedTargets], ["skills/fixture/docs/badge.png"]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });

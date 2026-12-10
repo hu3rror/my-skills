@@ -32,6 +32,11 @@
 //     2026-11-13: the externally-managed store-skill exclusion —
 //     isExternallyManaged() + the fourth report class + its two tests (+62,
 //     budget 5155 → 5217, documented in docs/maintenance-budget.md).
+//     2026-12-10: file-level exclusions — a skill root now carries its
+//     upstream path and enumerateManaged leaves an excluded file out of the
+//     copy set and the removed report, so one large upstream asset can stay
+//     out of the distribution (+27, budget 5217 → 5244, documented in
+//     docs/maintenance-budget.md).
 //   - CI jobs: 3, one per workflow (script-tests, vendor-freshness-check,
 //     vendor-sync); #25 drops vendor-sync.yml at migration, so the
 //     post-migration surface is 2. The budget anchors at today's count.
@@ -52,7 +57,7 @@ import { fileURLToPath } from "node:url";
 const SCRIPTS = dirname(fileURLToPath(import.meta.url));
 const WORKFLOWS = join(SCRIPTS, "..", ".github", "workflows");
 
-const CODE_TESTS_BUDGET = 5217;
+const CODE_TESTS_BUDGET = 5244;
 const JOBS_BUDGET = 3;
 
 // wc -l parity: count newlines, not split chunks, so the number matches the

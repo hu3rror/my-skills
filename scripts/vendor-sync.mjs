@@ -244,15 +244,24 @@ function syncMain() {
 
 // Enumerate every upstream skill file a source owns, mapped from its
 // repo-relative path to the absolute upstream path (shared by sync and merge).
-function enumerateManaged(source, excludedRoots, cloneDir) {
+// An excluded upstream path is left out of the map and reported separately, so
+// the sync neither copies it back nor reports a deliberately omitted local file
+// as removed upstream.
+export function enumerateManaged(source, excludedRoots, cloneDir) {
   const excluded = excludedRoots.get(source.repo) ?? [];
   const managed = new Map(); // repoRelPath -> absolute upstream path
-  for (const { upstreamDir, targetRel } of source.skillRoots(cloneDir, excluded)) {
+  const excludedTargets = new Set(); // repoRelPaths an exclusion covers
+  for (const { upstreamDir, targetRel, upstreamRel } of source.skillRoots(cloneDir, excluded)) {
     for (const rel of walkFiles(upstreamDir)) {
-      managed.set(`${targetRel}/${rel}`, join(upstreamDir, ...rel.split("/")));
+      const target = `${targetRel}/${rel}`;
+      if (isExcludedUpstreamPath(upstreamRel ? `${upstreamRel}/${rel}` : rel, excluded)) {
+        excludedTargets.add(target);
+        continue;
+      }
+      managed.set(target, join(upstreamDir, ...rel.split("/")));
     }
   }
-  return managed;
+  return { managed, excludedTargets };
 }
 
 // Clone a source shallowly and fetch its pinned base commit (the patched
@@ -307,7 +316,7 @@ function syncSource(source, patchedSet, pins, excludedRoots) {
   }
   try {
     // Enumerate every upstream skill file, mapped to its repo-relative path.
-    const managed = enumerateManaged(source, excludedRoots, cloneDir);
+    const { managed, excludedTargets } = enumerateManaged(source, excludedRoots, cloneDir);
 
     for (const [repoRel, upstreamAbs] of managed) {
       if (patchedSet.has(repoRel)) {
@@ -341,7 +350,7 @@ function syncSource(source, patchedSet, pins, excludedRoots) {
     if (existsSync(targetRootAbs)) {
       for (const rel of walkFiles(targetRootAbs)) {
         const repoRel = `${source.targetRoot}/${rel}`;
-        if (managed.has(repoRel)) continue;
+        if (managed.has(repoRel) || excludedTargets.has(repoRel)) continue;
         if (patchedSet.has(repoRel)) {
           r.patched.push({ path: repoRel, differs: false, removedUpstream: true });
           continue;
@@ -372,18 +381,20 @@ export function mattpocockSkillRoots(cloneDir, excluded = []) {
     roots.push({
       upstreamDir: join(scan, ...skillRel.split("/")),
       targetRel: ["skills", "mattpocock", ...skillRel.split("/")].join("/"),
+      upstreamRel: `skills/${skillRel}`,
     });
   }
   return roots;
 }
 
 function fixedSkillRoots(roots) {
-  // Fixed roots enumerate their source's whole tree; they take no exclusions
-  // (extra call arguments are ignored by JS).
+  // Fixed roots enumerate their source's whole tree; the root's upstream path
+  // is carried per file so exclusions can name one file as well as a directory.
   return (cloneDir) =>
     roots.map(({ upstream, target }) => ({
       upstreamDir: join(cloneDir, ...upstream.split("/")),
       targetRel: target,
+      upstreamRel: upstream,
     }));
 }
 
@@ -681,7 +692,7 @@ export function mergeSource(source, patchedSet, pins, excludedRoots, root, dryRu
   try {
     const head = spawnSync("git", ["-C", cloneDir, "rev-parse", "HEAD"], { encoding: "utf8" });
     if (head.status === 0) r.head = head.stdout.trim();
-    for (const [repoRel, upstreamAbs] of enumerateManaged(source, excludedRoots, cloneDir)) {
+    for (const [repoRel, upstreamAbs] of enumerateManaged(source, excludedRoots, cloneDir).managed) {
       if (!patchedSet.has(repoRel)) continue;
       if (!patchedDiffers(cloneDir, upstreamAbs, repoRel, pin, pinAvailable, root)) continue;
       r.items.push(mergeOne({ cloneDir, upstreamAbs, repoRel, root, pin, pinAvailable }, dryRun));
