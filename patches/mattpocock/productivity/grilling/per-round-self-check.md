@@ -36,7 +36,7 @@ context — absent record is a `(待验证)` gap, never an empty set.
 ```diff
 --- a/skills/productivity/grilling/SKILL.md
 +++ b/skills/productivity/grilling/SKILL.md
-@@ -31,6 +31,10 @@ Each round the user answers reshapes the tree: settled decisions push the fronti
+@@ -27,6 +27,10 @@ Each round the user answers reshapes the tree: settled decisions push the fronti
  
  Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent with a fresh context window to find it; don't ask the user for anything you could look up yourself. The _decisions_ are the user's: put each to them and wait.
  
@@ -47,5 +47,5 @@ context — absent record is a `(待验证)` gap, never an empty set.
 +
 +Decisions and precedents are records, not context: when a session starts clean (a wayfinder ticket session), fetch them — the map's Decisions-so-far, the closed tickets' resolutions, the ADRs — before the first round. An unread record is a `(待验证)` gap, never an empty set.
  
- The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
+ The session is done when the frontier is empty: every branch of the design tree visited, every fact looked up, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
 ```

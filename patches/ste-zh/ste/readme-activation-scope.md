@@ -26,16 +26,16 @@ the new behaviour and stays untouched.
 ```diff
 --- a/README.md
 +++ b/README.md
-@@ -4,7 +4,7 @@
+@@ -12,7 +12,7 @@
  
- 一个面向 AI Agent 的任务汇报规范 skill。借鉴航空与工业界严谨的 **ASD-STE100**（Simplified Technical English，简化技术英语）原则，约束 Agent 用清晰、严密且无歧义的中文汇报工作结果。
+ [![ste-zh - 简化技术中文规范 Agent Skill](docs/star-please.png)](https://github.com/dualface/ste-zh)
  
 -Agent 的日常汇报常常过程冗长、推测含糊，或者漏掉关键的验证证据。显式激活 `ste-zh` 后，Agent 将遵循受控中文规范进行汇报：**关键信息先行、实证说话、状态固定、一目了然**。未激活时，任何回复都不受影响。
 +Agent 的日常汇报常常过程冗长、推测含糊，或者漏掉关键的验证证据。显式激活 `ste-zh` 后，Agent 的汇报类回复将遵循受控中文规范进行汇报：**关键信息先行、实证说话、状态固定、一目了然**。闲聊与一般问答不受影响。
  
  > 💡 本 skill 仅规范 Agent 向用户汇报与讨论时的表达方式，绝不影响项目代码、注释、Commit 信息及生成的文件内容。
  
-@@ -111,13 +111,13 @@
+@@ -119,13 +119,13 @@
  
  ## 使用方式
  
