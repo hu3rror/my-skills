@@ -36,6 +36,7 @@ would unprotect a patch).
 | `cloudflare.json` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | vendored; 2 patches (disable-model-invocation, portable test fixture) |
 | `awesome-copilot.json` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | manual fork, **not** in `vendor-sync.mjs` `SOURCES`; pin kept for provenance and the #10 diff baseline |
 | `ste-zh.json` | [dualface/ste-zh](https://github.com/dualface/ste-zh) | vendored; 1 excluded file (850 KB README badge); 5 patches (activation scope, README activation scope, README badge, AGENTS.md compat note, description rewrite); upstream root = skill root |
+| `pstack.json` | [cursor/plugins](https://github.com/cursor/plugins) (pstack plugin) | vendored; one path mapped (`pstack/skills/in-your-own-words`) — the rest of the monorepo stays untracked |
 
 `skills/self/` has no meta file: self-authored skills have no upstream, and
 their provenance travels in the per-patch records instead.

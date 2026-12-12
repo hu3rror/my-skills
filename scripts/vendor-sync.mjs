@@ -74,6 +74,13 @@ const SOURCES = [
       { upstream: "", target: "skills/ste-zh/ste" },
     ]),
   },
+  {
+    name: "pstack",
+    targetRoot: "skills/pstack/in-your-own-words",
+    skillRoots: fixedSkillRoots([
+      { upstream: "pstack/skills/in-your-own-words", target: "skills/pstack/in-your-own-words" },
+    ]),
+  },
 ];
 
 // Verdicts that leave work for the human: the subcommand exits 1 when any

@@ -1,0 +1,7 @@
+{
+ "name": "pstack",
+ "repo": "cursor/plugins",
+ "url": "https://github.com/cursor/plugins.git",
+ "pin": "c6a1d764ee9eb0308ee099e17c04e566c76128b9",
+ "note": "Onboarded 2026-12-12 at c6a1d76: the pstack plugin of the cursor/plugins monorepo. Only pstack/skills/in-your-own-words is mapped, so the rest of the monorepo (other pstack skills and plugins) stays untracked. Explicitly-invoked skill: restates the user's goals and the problem being solved before work starts."
+}
