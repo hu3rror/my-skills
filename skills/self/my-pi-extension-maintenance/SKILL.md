@@ -1,109 +1,103 @@
 ---
 name: my-pi-extension-maintenance
-description: "Sync a pi extension to its pi dependencies: upgrade to the latest (or pinned) version, verify the real import surface against the target's types, exports, changelog, and docs, fix breaking changes with zero behavior change (sign-off only when unavoidable)."
+description: "把 pi 扩展对到目标 pi 包上：解析版本，清理过期 import，以零行为变化修复 breaking changes。新 API 只在用户明确点选时采用。"
 disable-model-invocation: true
 ---
 
-# Maintain a pi extension against its pi dependencies
+# 让 pi 扩展跟上它的 pi 依赖
 
-Adapt an extension to the **latest published versions of the pi packages it imports** by default, or to an explicit `target=<version>`. Two layers:
+## 不可妥协项
 
-- **Compatibility layer** (steps 3–4): fix breaking changes with **zero behavior change** — the user's sign-off is required only when a behavior change is unavoidable.
-- **Adoption layer** (step 6): survey APIs/features added since the installed version; present each as a candidate with benefit, scope, and risk; adopt only what the user picks, one item at a time.
+- **目标版本只认本次解析的结果。** 每次运行都重新解析 target 版本，不从 prior reports、prior syncs、GLOSSARY.md、ADR、git history 或 installed devDependencies 推断；报告是只写的。`target=<version>` 钉住整次运行；否则取 npm 的 `dist-tags.latest`，并用 GitHub releases 交叉核对。
+- **import surface 是契约。** mock 和 behavioral tests 抓不住 SDK drift。只有 target 包真实的 `exports` map、`dist` 文件和类型声明能抓住。
+- **验证只认真实产物。** typecheck 通过、mock 测试变绿，都不算验证完成。唯一有效的验证，是每个 `@earendil-works/...` specifier 在 target 版本上实际解析成功：`exports` 条目存在、subpath 仍在 `exports` map 里、深导入文件仍在 `dist` 中。代理指标、自我报告、旧 mock、编译通过，一概不算。验证结果与预期不符时，先检查观察方法是否可靠，再下结论。
+- **验证够了就停。** 编译通过、import 解析成功、仓库自带的测试变绿，就停在这里。不默认加 build，不补仪式性的检查步骤。
 
-## Steps
+## 执行循环
 
-### 1. Resolve the target versions, locate the packages, and read the changelogs
+### 1. 解析目标版本，定位包，读 changelog
 
-Resolve the target **per pi package the extension imports** (`@earendil-works/...` specifiers, gathered from the repo's package.json and import surface): explicit `target=<version>` pins the whole run → else the latest published version (`npm view <pkg> dist-tags.latest`, cross-check GitHub releases). **Never** infer targets from prior reports, prior syncs, GLOSSARY.md, ADRs, git history, or installed devDependencies — the report is write-only.
+解析扩展 import 的每个 `@earendil-works/...` 包，记录每个包解析出的 target 版本。包来源包括仓库的 `package.json` 和实际 import surface。如果给了 `target=<version>`，它钉住整次运行；否则取 `npm view <pkg> dist-tags.latest`，并用 GitHub releases 交叉核对。不要从 prior reports、prior syncs、GLOSSARY.md、ADR、git history 或 installed devDependencies 推断 target；报告是只写的。
 
-Record the resolved version per package. If it equals the installed version, skip the fix loop (steps 3–4) but still run step 2's import-surface check — the seam catches pre-existing repo debt, not just SDK drift — and run the adoption survey (step 6).
+如果解析出的 target 等于 installed，跳过第 3–4 步的修复循环，但仍然要跑第 2 步的 import-surface 检查，因为这道缝抓的是仓库既有债务，不只是 SDK drift；第 6 步的 adoption survey 也照跑。
 
-Locate the **installed** packages via the pi CLI (`Get-Command pi` / `mise which pi`, then walk up from the shim to the package) — never a hardcoded store layout. For a target other than installed, unpack the target to a temp dir (`npm pack <pkg>@<target>` or an isolated `npm i` in a scratch project).
+通过 pi CLI 定位 installed 包：用 `Get-Command pi` 或 `mise which pi`，然后从 shim 向上走到包，不使用硬编码的 store 布局。如果 target 不同于 installed，把 target 解包到临时目录：`npm pack <pkg>@<target>`，或者在一个 scratch 项目里做隔离的 `npm i`。
 
-Read each package's `CHANGELOG.md` over the **installed → target range**, not just the newest entry: note Breaking Changes and any Added/Changed/Removed/Fixed touching the extension surface. Also check the target version's official docs / API reference, not just the changelog.
+读每个包的 `CHANGELOG.md`，范围是 installed → target，不只最新一条。记下 Breaking Changes，以及 Added、Changed、Removed、Fixed 里碰到扩展面的条目。还要检查 target 版本的官方文档和 API reference，不只读 changelog。
 
-**Done when**: target versions recorded; installed→target changelog range read; breaking-change list noted; docs surface checked.
+**完成条件：** 每个包的 target 版本已记录；installed → target 的 changelog 区间已读；breaking-change 清单在手；target 的文档面已检查。
 
-### 2. Check the actual import surface
+### 2. 检查 import surface 对 target 是否仍然成立
 
-The contract seam: only the real types and the target packages' actual surface catch SDK drift — behavioral tests against mocks cannot. Map against the **target** versions, not the installed ones. If a target differs from installed, use the temp-unpacked copy from step 1.
+这道契约缝是唯一能抓住 SDK drift 的地方：只有真实类型和 target 包的实际 surface 能做到，针对 mock 的 behavioral tests 做不到。对照 **target** 版本做映射，不是 installed 版本。如果 target 不同于 installed，使用第 1 步解包到临时目录的副本。
 
-Enumerate every `from "@earendil-works/..."` specifier the extension uses — top-level, subpaths (`@earendil-works/pi-ai/compat`), deep imports (`@earendil-works/pi-tui/dist/word-navigation.js`). Verify each resolves against the target version: the target package's `exports` map still lists the subpath, deep-imported files still exist in the target `dist`, and the top-level types load. Grep the specifiers; cover each.
+枚举扩展用到的每个 `from "@earendil-works/..."` specifier，包括顶层导入、subpath（例如 `@earendil-works/pi-ai/compat`）和深导入（例如 `@earendil-works/pi-tui/dist/word-navigation.js`）。对 target 版本逐一确认：顶层导入的 `exports` 条目存在且类型解析成功；subpath 仍然列在 target 的 `exports` map 中；深导入的文件仍然存在于 target 的 `dist` 中。grep 这些 specifier，并覆盖每一个。
 
-If the repo has its own typecheck gate that targets real types, run it against the target packages (map `paths` to the target if the gate would otherwise resolve the installed copies). Otherwise the export-surface pass above is the verification — no throwaway tsconfig by default.
+如果仓库有自己的 typecheck gate，并且它针对真实类型，就对 target 包运行它；如果 gate 本来会解析到 installed 副本，就把 `paths` 映射到 target。否则，上面的 export-surface 检查就是验证，默认不另造一次性 tsconfig。
 
-**Done when**: every import specifier is verified to resolve against the target; the repo's own typecheck (when it exists) exits 0.
+**完成条件：** 每个 import specifier 都对 target 解析成功；仓库自带的 typecheck（若有）退出 0。
 
-### 3. Triage each breaking change
+### 3. 分诊每个 breaking change
 
-Map every breaking change to a decision: type-only fix or contract change. The **target changelog, target types, exports maps, and official docs are the source of truth** — nothing else. Classify an error as drift only after a clean comparison run against the repo's pinned types: an error set that reproduces identically is pre-existing repo debt — version-independent; triage it as repo hygiene and check whether the repo has a gate.
+把每个 breaking change 映射到一个决定：type-only 修复，还是契约变化。**唯一源真**是 target 的 changelog、类型、`exports` map 和官方文档，别的都不算。
 
-**Mirror-drift check — conditional**: only when the extension mirrors pi internals — deep imports into `@earendil-works/*/dist/...` or transcribed logic (retry/overflow classification tables, mirrored layout resolvers, copied `streamFn` wiring) — diff the mirrored internals against the target version's actual dist sources, and read the target changelog's **Changed and Fixed sections too, not just Breaking Changes** (semantic changes hide under Fixed). Line-number claims in comments/ADRs drift between versions: re-verify each against the target dist. No deep imports into `dist/` → skip the check entirely.
+只有在对照仓库 pinned types 做一次干净比较运行之后，才把一个错误归类为 drift：如果错误集合完全相同地复现，它就是 pre-existing repo debt，和版本无关；把它作为 repo hygiene 分诊，并检查仓库是否有 gate。
 
-**Done when**: every breaking change has a fix decision; mirror drift (when triggered) is diffed and its behavior changes flagged.
+**镜像漂移检查只在扩展镜像了 pi 内部逻辑时触发。** 触发条件是存在对 `@earendil-works/*/dist/...` 的深导入，或者转写了 retry/overflow classification tables、mirrored layout resolvers、copied `streamFn` wiring 这类逻辑。触发后，对 target 版本的实际 `dist` 源码 diff 镜像内部，并且读 target changelog 的 Changed 和 Fixed 部分，不只 Breaking Changes，因为语义变化会藏在 Fixed 下面。注释或 ADR 里的行号声明会在版本间漂移：逐条对照 target `dist` 重新验证。没有深导入，整段跳过。
 
-### 4. Fix breaking changes with zero behavior change
+**完成条件：** 每个 breaking change 都有修复决定；镜像漂移在触发时已 diff，其行为变化已标记。
 
-This step covers the **compatibility layer only**. Adopting new APIs happens in step 6 and is explicitly *not* zero-behavior-change.
+### 4. 以零行为变化修复 breaking changes
 
-Smallest change per class. No new features, no unrelated refactors; follow the repo's AGENTS.md (comment style, scope, dependency-confirmation rules).
+这一步只覆盖兼容层。采用新 API 发生在第 6 步，明确不属于零行为变化。
 
-**Sign-off rule**: require the user's sign-off only when a behavior change is **unavoidable** — the target contract forces it and no zero-behavior alternative exists (a level renamed out of a union, a return shape removed). When a preserving alternative exists, take it without sign-off. Surface genuine trade-offs (e.g. tool error signaling: return-style `{ error }` details vs throw) as information; the user decides only the unavoidable ones.
+按类做最小改动。不加新功能，不做无关重构；遵循仓库的 AGENTS.md，包括注释风格、改动范围和依赖确认规则。
 
-**Done when**: every unavoidable behavior change has the user's sign-off; the repo's typecheck (when it exists) exits 0.
+**签字规则：** 只有行为变化**不可避免**时才要求用户签字——target 契约逼着你改，并且不存在零行为替代，例如某个 level 被移出 union，或者某个返回形状被移除。只要存在保持行为的替代方案，就采用它，不需要签字。真正的权衡作为信息呈现，例如 tool error signaling 用返回式 `{ error }` details 还是抛异常；用户只决定那些不可避免的行为变化。
 
-### 5. Verify tests
+**完成条件：** 每个不可避免的行为变化都有用户签字；仓库自带的 typecheck（若有）退出 0。
 
-Run the repo's test command (when it has one). If the test build fails for environment reasons (e.g. esbuild discovery), fix portability — but report it as test-infra work, separate from the sync. Update tests where the contract changed: mock shapes must mirror the real SDK shapes the extension now uses; assertions retarget to the new contract.
+### 5. 验证测试
 
-**Done when**: the suite the repo has is green; failures unrelated to the change are reported, not silently fixed. Verification is typecheck (if any) + tests (if any) + the import-surface pass — no default build.
+运行仓库的测试命令（若有）。如果测试构建因为环境原因失败，例如 esbuild discovery，就修复可移植性，但把它作为 test-infra 工作单独报告，不混进同步。
 
-### 6. Survey new capabilities and adopt on request
+契约变化时更新测试：mock 形状必须镜像扩展现在使用的真实 SDK 形状；断言重定向到新契约。
 
-Unlike steps 3–4, this step is **not** bound by zero behavior change: adopting a new API is a deliberate improvement the user opts into.
+**完成条件：** 仓库有的测试套件变绿；与本次改动无关的失败只报告，不静默修复。验证是 typecheck（若有）加 tests（若有）加 import-surface 检查，默认不 build。验证结果与预期不符时，先检查观察方法是否仍然有效——mock 是否还镜像旧 SDK 形状、typecheck 是否因为路径映射错误而误报——确认观察方法可靠之后，再下结论。
 
-Collect candidate APIs/features added between the installed and target versions: the changelog's Added and non-breaking Changed sections, new public exports in the target types, new docs sections.
+### 6. 调查新能力，只在用户明确选择时采用
 
-Filter to candidates that (a) touch the surface this extension uses and (b) would improve the current design (simplify, remove a workaround, add a capability). Drop unrelated additions — do not pad the list.
+与第 3–4 步不同，这一步**不**受零行为变化约束：采用新 API 是用户主动选择的改进。
 
-Present one table row per candidate: capability / what it solves / benefit to this extension / change scope / risk (behavior-affecting?) / recommendation (adopt · watch · n/a).
+收集 installed → target 之间新增的候选 API 和功能：changelog 的 Added 和非 breaking 的 Changed 部分、target 类型里的新 public exports、新增文档段落。
 
-For each item the user picks: implement it **on its own**, then typecheck and test it separately. Do not batch adopted items into one change.
+只保留同时满足两个条件的候选：它碰到当前扩展使用的 surface；它能改进当前设计，例如简化、去掉 workaround、增加能力。无关新增直接丢掉，不要为了凑表而加。
 
-**Done when**: the candidate table is presented; every item has an explicit user decision; each adopted item is individually verified.
+每个候选一行：能力 / 解决什么 / 对本扩展的收益 / 改动范围 / 风险（是否影响行为）/ 建议（adopt · watch · n/a）。
 
-### 7. Document and report
+用户选中的每个候选单独实现，然后单独 typecheck 和测试。不要把多个 adopted 项打包进一个改动。
 
-- ADR only for a real, settled trade-off, per the repo's ADR conventions (`docs/adr/`) — not per adoption item by default.
-- GLOSSARY.md glossary terms if new vocabulary crystallized (e.g. a tool result contract).
-- README compatibility note (the resolved target versions) when the repo keeps one.
+**完成条件：** 候选表已呈现；每项都有明确的用户决定；每个 adopted 项单独验证过。
 
-**Done when**: docs written per repo conventions.
+### 7. 文档与报告
 
-Report the **resolved target versions**. Version numbers in reports are stable references; line-number / internal-structure claims are not — re-verify them against the target dist on every run. Per category: what changed, type-only vs runtime-affecting; mark unverified items `[NEEDS MANUAL VERIFICATION]`. For the adoption survey: each candidate's final status (adopted / declined / watch) and, for adopted items, the runtime impact. State whether a release is warranted — but do not run one; releases follow the repo's release conventions.
+ADR 只为真实、已定案的权衡而写，按仓库的 ADR 约定放在 `docs/adr/`，默认不为每个 adoption item 写。如果新词汇已经结晶，例如某个 tool result contract，就更新 GLOSSARY.md。如果仓库维护 README 兼容性说明，就写入解析出的 target 版本。
 
-**Done when**: the report lists every category with its type-only/runtime status and the resolved target versions.
+**完成条件：** 文档按仓库约定写完。
 
-## Reference
+报告解析出的 target 版本。报告里的版本号是稳定引用；行号和内部结构声明不是，每次运行都要对照 target `dist` 重新验证。按类别写清楚：改了什么，是 type-only 还是 runtime-affecting；未验证的项标 `[NEEDS MANUAL VERIFICATION]`。adoption survey 写每个候选的最终状态（adopted / declined / watch），adopted 项写运行时影响。说明是否值得发版，但不执行发布；发布遵循仓库的 release 约定。
 
-All version numbers, file paths, line numbers, and API names in this Reference are snapshots from a curation point, not exhaustive lists. The target changelog, target types, exports maps, and official docs are authoritative; treat everything here as a starting hint.
+**完成条件：** 报告列出每个类别及其 type-only / runtime 状态，以及解析出的 target 版本。
 
-### Resolving the target versions
+## 参考
 
-```bash
-npm view <pi-pkg> dist-tags.latest   # one call per pi dependency the extension imports
-# cross-check GitHub releases; pass target=<version> to pin a specific run
-```
+这里的所有版本号、文件路径、行号和 API 名称都是某个整理时点的快照，不是穷尽列表。target changelog、target 类型、`exports` map 和官方文档才是权威；把这里的一切当作起始提示。
 
-### Import-surface checklist
+- **解析 target 版本：** `npm view <pi-pkg> dist-tags.latest`，扩展 import 的每个 pi 依赖跑一次；用 GitHub releases 交叉核对；传 `target=<version>` 可以钉住某次运行。
+- **import-surface 检查：** grep 每个 `from "@earendil-works/..."` specifier。顶层导入 → 包的 `exports` 条目存在且类型解析；subpath（`@earendil-works/pi-ai/compat`）→ 仍然列在 target 的 `exports` map；深导入（`@earendil-works/pi-tui/dist/word-navigation.js`）→ 文件仍然存在于 target 的 `dist`。未映射的 subpath 会解析到仓库自己的 pinned version，产生假的 “dual-version type identity” 错误，看起来像 SDK drift。
+- **新能力调查来源：** installed → target 区间内 changelog 的 Added 和非 breaking Changed；target 类型 public exports 与 installed 的 diff；新增文档段落。判断相关性时看它是否碰到扩展已经使用的 surface，以及是否能去掉 workaround、简化设计或增加能力。其余丢掉。
+- **验证脚本化：** 能脚本化就脚本化。确定性脚本重复运行同一比较，强过一次性的肉眼扫视；脚本输出留给人类复跑。仓库没有现成脚本时，不必为了这份 skill 凭空造一个。
 
-Grep every `from "@earendil-works/..."` specifier. For each: top-level → the package's `exports` entry exists and its types resolve; subpath (`@earendil-works/pi-ai/compat`) → still listed in the target `exports` map; deep import (`@earendil-works/pi-tui/dist/word-navigation.js`) → the file still exists in the target `dist`. Unmapped subpaths resolve to the repo's own pinned version, producing false "dual-version type identity" errors that look like SDK drift.
+## 相关 skills
 
-### New-capability survey checklist
-
-Sources for step 6: the changelog's Added / non-breaking Changed sections over the installed→target range; a diff of the target types' public exports against the installed ones; new docs sections. Judge relevance by whether the candidate touches a surface this extension already uses and whether it removes a workaround, simplifies, or adds a capability. Discard the rest.
-
-## Related skills
-
-- **npm-release** — when the extension is published as an npm package, a completed sync or adoption is usually followed by a versioned release; hand over per that skill.
+- **npm-release**：扩展发布为 npm 包时，同步或 adoption 完成后通常接版本发布；按该 skill 交接。
