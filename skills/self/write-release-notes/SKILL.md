@@ -22,7 +22,7 @@ description: "Write GitHub Release notes for a just-tagged version and fill them
 - 按 guide 模板分类。
 
 ### 3. 落盘
-写成本地文件，不写进仓库目录：
+写成本地文件（OS 临时目录），不写进仓库目录：
 - bash（git bash / Linux / macOS）：`"${TMPDIR:-/tmp}/release-notes-<tag>.md"`
 - PowerShell：`"$env:TEMP\release-notes-<tag>.md"`
 
