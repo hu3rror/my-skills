@@ -33,11 +33,11 @@ The link type a per-agent installer (e.g. `npx skills -a <agent>`) writes into a
 _Avoid_: symlink (a different Windows mechanism), pi skills (ambiguous with pi-specific skill)
 
 **Upstream**:
-An external skill source vendored into the repo (mattpocock/skills, yetone/kill-ai-slop, cloudflare). Never consumed directly by the distribution chain. Provenance — the traced attribution of a skill to its upstream (`~/.agents/.skill-lock.json`) — decides the source directory; unattributed skills wait under `skills/other/`.
+An external skill source vendored into the repo (mattpocock/skills, yetone/kill-ai-slop, cloudflare, cursor/plugins pstack). Never consumed directly by the distribution chain. Provenance — the traced attribution of a skill to its upstream (`~/.agents/.skill-lock.json`) — decides the source directory; unattributed skills wait under `skills/other/`.
 _Avoid_: source (too generic)
 
 **pi-specific skill**:
-A skill owned by this user's pi workflows (`npm-release`, `my-pi-extension-maintenance`, `pi-session-search`); lives under `skills/self/` and must keep `disable-model-invocation: true` so other harnesses sharing the canonical store never auto-trigger it. Self-authored skills not owned by pi workflows are general-purpose (`de-slop`, `my-skills-maintenance`, `setup-repo`, `write-release-notes`); model-invocation is allowed when the description is scoped tightly enough that other harnesses never fire it spuriously.
+A skill owned by this user's pi workflows (`npm-release`, `my-pi-extension-maintenance`, `pi-session-search`); lives under `skills/self/` and must keep `disable-model-invocation: true` so other harnesses sharing the canonical store never auto-trigger it. Self-authored skills not owned by pi workflows are general-purpose (`ask-skills`, `build-the-lever`, `de-slop`, `idempotent-operations`, `my-skills-maintenance`, `setup-repo`, `setup-coding-standards`, `ui-visual-polish`, `write-release-notes`, `zh-encoding`); model-invocation is allowed when the description is scoped tightly enough that other harnesses never fire it spuriously.
 _Avoid_: pi skill (drops the other-harness visibility consequence)
 
 **Archived skill** (归档技能):
