@@ -40,3 +40,36 @@ Beyond the general rules in SKILL.md:
 
 - Deliberate sentence fragments used once, tied to a specific beat, are the author's stylistic choice — don't over-correct a single fragment into a full sentence.
 - Regional or industry-specific idiom that reads slightly "off" but is the author's actual voice is not AI jargon — check before cutting.
+
+## General rule catalogue (stable ids)
+
+Rule numbers are stable ids; a removed rule leaves a gap. Apply these alongside the R1–R5 patterns above. Preserve meaning and match the intended tone.
+
+3. Cut trailing clauses that add no fact ("highlighting...", "ensuring...").
+5. No vague attribution ("experts say"). Name the source or delete it.
+7. No AI filler words: additionally, crucial, delve, enhance, foster, landscape, pivotal, showcase, testament, underscore, vibrant.
+8. Use "is" or "has", not "serves as", "stands as", "boasts", or "features".
+9. No "not just X, but Y". State the point directly.
+10. No forced triples or three-item lists.
+11. One name per thing; repeat it.
+12. No "from X to Y" unless both ends are on the same real scale.
+13. No em dash, en dash, or hyphen as a dash, and no parentheses in their place; use a period or comma.
+14. Use a colon only before a list or example, never as a mid-sentence connector.
+15. Do not bold every proper noun or acronym.
+16. No bold label plus colon restating the line; a bold lead-in is allowed when it ends in a period and adds new information.
+17. Use sentence case for headings.
+18. No decorative emoji.
+19. Use straight quotes.
+20. No chatbot pleasantries ("I hope this helps!", "Let me know if...").
+22. No praise or agreement openers; answer directly.
+23. Cut filler: "in order to" to "to"; delete "it is important to note that".
+24. At most one hedge per sentence (may).
+25. No generic conclusions; give a concrete plan or fact.
+26. No abstract metaphor nouns: substrate, wedge, vector, nexus, primitive, harness, surface, scaffolding, paradigm, ratchet, north star, flywheel; use concrete words.
+27. Say what it does, not how it feels; give the mechanism or number and delete sentences that fit any project's docs.
+28. One idea per sentence; split sentences the reader has to reread.
+29. Use active voice; name the actor unless unknown or unimportant.
+30. Cut adverbs or use a stronger verb; give a number.
+31. Use plain words: "use", not "utilize" or "leverage".
+32. No metaphors, aphorisms, personified code, or figurative verbs; use literal wording.
+33. Write full sentences; keep articles and verbs; expand arrows and abbreviations.

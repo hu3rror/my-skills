@@ -108,3 +108,5 @@ disable-model-invocation: true
    - 原文：「{引用原句}」
    - 建议：{一句话具体建议}
 ```
+
+完整规则目录见 `references/patterns-en.md` 与 `references/patterns-zh.md`。
