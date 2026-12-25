@@ -19,7 +19,7 @@ The implement skill had no step to read sibling tickets, so a flaky `gh issue vi
 ```diff
 --- a/skills/engineering/implement/SKILL.md
 +++ b/skills/engineering/implement/SKILL.md
-@@ -7,6 +7,7 @@ disable-model-invocation: true
+@@ -7,6 +7,7 @@
  Implement the work described by the user in the spec or tickets.
  
  If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.

@@ -18,8 +18,10 @@ Conversation and artifacts have different languages; a resolution that follows t
 ```diff
 --- a/skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md
 +++ b/skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md
-@@ -29,2 +29,2 @@
+@@ -27,4 +27,4 @@
+ - **Blocking**: a `Blocked by: NN, NN` line near the top. A ticket is unblocked when every file it lists is `resolved`.
+ - **Frontier**: scan `.scratch/<effort>/issues/` for files that are open, unblocked, and unclaimed; first by number wins.
  - **Claim**: set `Status: claimed` and save before any work.
--- **Resolve**: append the answer under an `## Answer` heading, set `Status: resolved`, then append a context pointer (gist + link) to the map's Decisions-so-far in `map.md`.
-+- **Resolve**: write the answer — in the repo's **artifact language** (see AGENTS.md), not the conversation's — under an `## Answer` heading; set `Status: resolved`; then append a context pointer (gist + link) to the map's Decisions-so-far in `map.md` — the link is a **real target** (relative path or URL): a `#n` fragment anchor is dead in rendered markdown.
+-- **Resolve**: append the answer under an `## Answer` heading, set `Status: resolved`, then add a context pointer (gist + link) under the `## Decisions so far` heading in `map.md`.
++- **Resolve**: write the answer — in the repo's **artifact language** (see AGENTS.md), not the conversation's — under an `## Answer` heading; set `Status: resolved`; then add a context pointer (gist + link) under the `## Decisions so far` heading in `map.md` — the link is a **real target** (relative path or URL): a `#n` fragment anchor is dead in rendered markdown.
 ```

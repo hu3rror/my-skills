@@ -15,4 +15,4 @@ Run typechecking regularly, single test files regularly, and the full test suite
 
 Once done, commit your work to the current branch.
 
-Then load the "no-comments" skill (read its SKILL.md), then load the "code-review" skill (read its SKILL.md) to review the work. Commit any fixes on top.
+Then load the "no-comments" skill (read its SKILL.md), then load the "code-review" skill (read its SKILL.md) to review all commits made in this session. Commit any fixes on top.

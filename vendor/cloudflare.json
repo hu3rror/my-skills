@@ -2,6 +2,6 @@
   "name": "cloudflare",
   "repo": "cloudflare/security-audit-skill",
   "url": "https://github.com/cloudflare/security-audit-skill.git",
-  "pin": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
+  "pin": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
   "note": "The pin records the provenance trace (spec US14 — source found, so the skill lands under skills/cloudflare/ rather than skills/other/). Two patches recorded: disable-model-invocation, portable test fixture."
 }
