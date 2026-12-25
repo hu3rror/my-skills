@@ -89,8 +89,9 @@ suite passes.
    table (and `README_zh-CN.md`), and `GLOSSARY.md` only when a new flow term
    appears.
 
-**Done when**: the skill's copy is commit-ready under `skills/self/<name>/`
-and the inventory docs name it.
+4. Update `skills/self/ask-skills/SKILL.md` whenever a skill is added, removed, or renamed: every `/skill:<name>` route it names must exist, and retired or unadopted names must be absent. A stale route is a maintenance defect.
+
+**Done when**: the skill's copy is commit-ready under `skills/self/<name>/`, the inventory docs name it, and the ask-skills router has been updated.
 
 ## 5. Finish — the distribution proposal
 

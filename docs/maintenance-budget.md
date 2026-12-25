@@ -60,11 +60,11 @@ it replaces, including the prep that already serves it.
 - #23 rehoming (`c9715dd`): `vendor-sync.mjs` 482 → 797 (+315), `vendor-sync.test.mjs` 188 → 230 (+42);
 - #24 merge subcommand (`4db8749`): `vendor-sync-merge.test.mjs` (+352).
 
-**Budget rule**: total script lines (code + tests) ≤ **5251** (re-measured at
+**Budget rule**: total script lines (code + tests) ≤ **5295** (re-measured at
 the 2026-10-06 migration, formerly 3059 — see the re-measurement note above;
 raised from 4101 on 2026-10-07 for the ADR-0009 repo-location guard, from
 4327 on 2026-10-12 for the overlapping-hunk guard, and from 4407 on
-2026-10-19 for the patch-manifest HTML report, from 5115 on 2026-10-22 for the defaultLock XDG lock-path fix, and from 5144 on 2026-10-29 for the ste-zh onboarding, and from 5155 on 2026-11-13 for the externally-managed store-skill exclusion, and from 5217 on 2026-12-10 for file-level exclusions, and from 5244 on 2026-12-12 for the pstack source registration — see the notes below).
+2026-10-19 for the patch-manifest HTML report, from 5115 on 2026-10-22 for the defaultLock XDG lock-path fix, and from 5144 on 2026-10-29 for the ste-zh onboarding, and from 5155 on 2026-11-13 for the externally-managed store-skill exclusion, and from 5217 on 2026-12-10 for file-level exclusions, and from 5244 on 2026-12-12 for the pstack source registration, and from 5251 on 2026-12-25 for the ask-skills router integrity test — see the notes below).
 Bumping it is a **deliberate, documented act** (date + reason here and in the
 guard).
 
@@ -131,6 +131,10 @@ omit-instead-of-copy case. Motivation: `ste-zh`'s 850 KB README badge,
 `docs/star-please.png` — omitted from the distribution, with the badge line
 dropped by the `ste-zh.readme-drop-star-badge` patch record. Recorded per the
 bump rule (value raised in the guard test; date + reason here).
+### ask-skills router integrity test (2026-12-25)
+
+Budget raised to **5295** (+44 over 5251) for `skill-hygiene.test.mjs`'s router check: `skillNames()` walks the skill tree and the new test asserts that every live skill appears in `skills/self/ask-skills/SKILL.md` as a `/skill:<name>` route, every route names a live skill, and retired or unadopted names are absent. Recorded per the bump rule (value raised in the guard test; date + reason here).
+
 ### pstack source registration (2026-12-12)
 
 Budget raised to **5251** (+7 over 5244) for the `pstack` vendor source:

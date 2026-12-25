@@ -10,7 +10,7 @@
 // signatures are rejected. Runs in the script-tests CI job.
 
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -57,4 +57,30 @@ test("distributed skills contain no machine-specific paths", () => {
     offenders.length === 0,
     `machine-specific path(s) found in distributed skills:\n${offenders.join("\n")}`,
   );
+});
+
+function skillNames(dir = SKILLS) {
+  const names = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const p = join(dir, entry.name);
+    if (existsSync(join(p, "SKILL.md"))) names.push(entry.name);
+    else names.push(...skillNames(p));
+  }
+  return names;
+}
+
+test("ask-skills router covers every skill and names only live skills", () => {
+  const names = skillNames();
+  const router = readFileSync(join(SKILLS, "self", "ask-skills", "SKILL.md"), "utf8");
+  const routes = [...new Set([...router.matchAll(/\/skill:([a-z0-9-]+)/g)].map((m) => m[1]))].sort();
+  const live = [...names].sort();
+  const missingFromRouter = live.filter((n) => !routes.includes(n));
+  const staleRoutes = routes.filter((n) => !live.includes(n));
+  assert.deepEqual(missingFromRouter, [], "skills missing from ask-skills router");
+  assert.deepEqual(staleRoutes, [], "ask-skills routes that name no live skill");
+  for (const retired of ["unslop", "statechart", "arena", "setup-pstack", "never-block-on-the-human"]) {
+    assert.ok(!routes.includes(retired), `retired skill still routed: ${retired}`);
+  }
+  assert.ok(!routes.some((n) => n.startsWith("principle-")), "standalone principle skill routed");
 });
