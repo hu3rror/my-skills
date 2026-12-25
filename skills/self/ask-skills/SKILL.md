@@ -1,106 +1,58 @@
 ---
 name: ask-skills
-description: Route a task to the right skill in this library.
+description: 把当前任务路由到本技能库中合适的技能或组合链路。
 disable-model-invocation: true
 ---
 
 # Ask Skills
 
-Find the skill that fits the current task. Read the target skill's `SKILL.md` (and its relevant references) before describing what it does or how to run it. Then tell the user the exact `/skill:<name>` command and the one thing that skill will make them do first.
+为当前任务选技能：给首技能，需要时给组合链路。只做路由，不执行；描述某技能前先读它的 `SKILL.md`。
 
-## Main flow
+## 判定步骤
 
-| Stage | Skill | Use it when |
-|---|---|---|
-| Idea | `/skill:grill-me` | Stress-test a rough idea one question at a time. |
-| Idea | `/skill:grilling` | Interrogate a plan, decision, or design until it is precise. |
-| Design | `/skill:domain-modeling` | Sharpen terminology, write `GLOSSARY.md`, or record an ADR. |
-| Design | `/skill:codebase-design` | Design a module interface, seam, or deepening opportunity. |
-| Design | `/skill:prototype` | Build a throwaway prototype to answer a design question. |
-| Spec | `/skill:to-spec` | Turn a settled conversation into a written spec. |
-| Tickets | `/skill:to-tickets` | Split a spec into independently grabbable tickets. |
-| Tickets | `/skill:grill-with-docs` | Check a plan against the repo's domain docs before splitting. |
-| Implementation | `/skill:implement` | Implement a ticket end to end. |
-| Implementation | `/skill:implement-spec` | Implement a written spec. |
-| Implementation | `/skill:tdd` | Write a failing test at an agreed seam before the fix. |
-| Implementation | `/skill:correct` | Encode a repeatable lesson in structure, not prose. |
-| Implementation | `/skill:typescript-best-practices` | TypeScript type and boundary design guidance. |
-| Implementation | `/skill:build-the-lever` | Build a rerunnable tool instead of doing repeated manual work. |
-| Implementation | `/skill:idempotent-operations` | Make a script or operation safe to rerun. |
-| Testing | `/skill:create-verification-skill` | Create a project-local behavioral verification skill. |
-| Testing | `/skill:maintain-verification-skill` | Update an existing verification skill after features change. |
-| Testing | `/skill:benchmark-checklist` | Review a benchmark or performance claim. |
-| Review | `/skill:code-review` | Review a branch or diff for standards and spec. |
-| Review | `/skill:pr` | Write a pull request body. |
-| Retro | `/skill:retro` | Run a session retrospective. |
-| Retro | `/skill:improve-codebase-architecture` | Find and improve architecture friction in a codebase. |
-| Retro | `/skill:triage` | Triage incoming issues or requests. |
+1. 用任务的动词与对象匹配下方技能清单。例：审 diff → `/skill:code-review`，写交接 → `/skill:handoff`，性能回归判定 → `/skill:benchmark-checklist`。
+2. 任务含多个动作或命中下方“组合触发表”时，读 [`references/combos.md`](references/combos.md)，按其中顺序给出链路。
+3. 两个技能都像时，取最贴近用户明示意图的作首技能，另一个作备选或链路第二步。
+4. 没有技能匹配动词与对象时，明说无合适技能并给最接近的一项；非工程任务不路由。
+5. 输出：首技能的 `/skill:<name>` 命令、链路顺序（如有）、一个备选（如有）、首技能会让你先做的第一件事。
 
-For the mattpocock-only flow above, `/skill:ask-matt` is the specialized router; use it when the user wants that flow's own navigation. This router still covers the whole library.
+## 组合触发表（顺序见 references/combos.md）
 
-## Troubleshooting
+| 触发 | 链路入口 |
+|---|---|
+| 复述目标、开工前对齐 | in-your-own-words |
+| 任务模糊或太浅 | sharpen |
+| 审 diff 并写 PR | code-review |
+| 性能或数字主张 | benchmark-checklist |
+| 大而模糊的任务 | figure-it-out |
+| 安全 diff 审查 | security-audit |
+| 难复现 bug 或性能回归 | diagnosing-bugs |
+| 确认修复影响面 | blast-radius |
+| 换会话交接 | handoff |
+| 恢复上次上下文 | recall / ketchup |
+| 复盘并固化教训 | retro |
+| 建项目本地验证技能 | create-verification-skill |
+| 页面模板感或 AI 味文案 | kill-ai-slop |
+| 写发布说明并发布 npm | write-release-notes |
+| 技能库维护 | my-skills-maintenance |
+| AGENTS.md 里的重复说明 | no-prose |
 
-- `/skill:diagnosing-bugs` — hard bug, failing behavior, or performance regression.
-- `/skill:wait-what` — a message or design does not make sense yet.
+## 技能清单
 
-## Large work
+- 澄清与定义：`/skill:grill-me` `/skill:grilling` `/skill:sharpen` `/skill:in-your-own-words` `/skill:reframe` `/skill:wait-what`
+- 设计：`/skill:domain-modeling` `/skill:codebase-design` `/skill:prototype`
+- 大型工作与调研：`/skill:wayfinder` `/skill:figure-it-out` `/skill:research`
+- 实现：`/skill:implement` `/skill:tdd` `/skill:correct` `/skill:typescript-best-practices` `/skill:build-the-lever` `/skill:idempotent-operations` `/skill:no-comments` `/skill:no-prose`
+- 验证与排查：`/skill:create-verification-skill` `/skill:maintain-verification-skill` `/skill:create-formal-verification-skill` `/skill:maintain-formal-verification-skill` `/skill:benchmark-checklist` `/skill:blast-radius` `/skill:interrogate` `/skill:show-me-your-work` `/skill:diagnosing-bugs`
+- 评审与交付：`/skill:code-review` `/skill:pr` `/skill:security-audit` `/skill:triage`
+- 会话与状态：`/skill:handoff` `/skill:ketchup` `/skill:recall` `/skill:reflect` `/skill:pi-session-search`
+- 写作与表达：`/skill:technical-writing` `/skill:writing-for-agents` `/skill:de-slop` `/skill:kill-ai-slop` `/skill:ste` `/skill:teach` `/skill:ui-visual-polish` `/skill:create-readme` `/skill:zh-encoding` `/skill:reconcile`
+- 仓库与运维：`/skill:setup-repo` `/skill:setup-coding-standards` `/skill:setup-matt-pocock-skills` `/skill:my-skills-maintenance` `/skill:my-pi-extension-maintenance` `/skill:npm-release` `/skill:write-release-notes`
+- 其他与路由：`/skill:ask-skills` `/skill:ask-matt` `/skill:improve-codebase-architecture` `/skill:retro` `/skill:how` `/skill:why`
+- 仅在你明确要书面 spec、tickets 或跨会话多 Agent 交接时：`/skill:to-spec` `/skill:to-tickets` `/skill:grill-with-docs` `/skill:implement-spec`
 
-- `/skill:wayfinder` — multi-session discovery or planning work.
-- `/skill:figure-it-out` — large ambiguous change that needs structured exploration and verification, including the "prove it works" check.
+## 规则
 
-## Verification and risk review
-
-- `/skill:create-formal-verification-skill` — create a formal verification skill for a high-risk area.
-- `/skill:maintain-formal-verification-skill` — maintain an existing formal verification skill.
-- `/skill:interrogate` — adversarial review of a plan or claim.
-- `/skill:blast-radius` — map what a change can break before making it.
-- `/skill:show-me-your-work` — turn a work session into an inspectable decision trail.
-
-## Writing and explanation
-
-- `/skill:technical-writing` — clear technical prose and explanations.
-- `/skill:writing-for-agents` — write or edit skills, AGENTS.md, or CLAUDE.md.
-- `/skill:de-slop` — remove AI-slop traces, rewrite, or diagnose prose quality.
-- `/skill:kill-ai-slop` — rewrite AI-slop prose with the dim-sum style guide.
-- `/skill:no-comments` — strip comments from code before review or commit.
-- `/skill:no-prose` — stop prose that should be enforced in code or structure.
-- `/skill:reframe` — reframe a problem when the current framing is stuck.
-- `/skill:sharpen` — tighten a vague claim, plan, or sentence.
-- `/skill:in-your-own-words` — restate the user's goal and problem before work starts.
-- `/skill:why` / `/skill:how` — ask why or how in a structured way.
-
-## Session and state
-
-- `/skill:handoff` — write a handoff for the next session.
-- `/skill:ketchup` — catch up from a shared record and live state.
-- `/skill:recall` — recover prior session context with evidence.
-- `/skill:reflect` — turn a session into durable skill or instruction improvements.
-
-## Library maintenance and repo operations
-
-- `/skill:my-skills-maintenance` — every maintenance flow for this skill library.
-- `/skill:my-pi-extension-maintenance` — maintain a pi extension.
-- `/skill:setup-repo` — initialize a repo with agent-ready structure.
-- `/skill:setup-coding-standards` — establish coding standards.
-- `/skill:setup-matt-pocock-skills` — set up the mattpocock skill workflow in a repo.
-- `/skill:research` — investigate a question against primary sources.
-
-## Standalone utilities
-
-- `/skill:create-readme` — create a project README.
-- `/skill:ui-visual-polish` — polish UI visuals and accessibility details.
-- `/skill:ste` — report in Simplified Technical Chinese per ASD-STE100.
-- `/skill:npm-release` — release an npm package.
-- `/skill:write-release-notes` — write and publish GitHub release notes.
-- `/skill:security-audit` — audit for security issues.
-- `/skill:zh-encoding` — fix Chinese encoding problems.
-- `/skill:teach` — teach a concept interactively.
-- `/skill:reconcile` — verify an artifact against its source.
-- `/skill:pi-session-search` — search and inspect pi session transcripts.
-
-## Rules
-
-- Check the skill inventory first. If one fits, name it and explain why; if none fits, say so and suggest the closest one.
-- Read the target `SKILL.md` before describing its steps.
-- This router itself is `/skill:ask-skills`; keep its map in sync when skills change.
-- Never describe a retired or non-existent skill as available. Unadopted upstream skills are out of scope.
+- 描述技能前先读目标 `SKILL.md` 与其相关 reference。
+- 技能增删或改名时同步本清单与触发表；过期路由是维护缺陷。
+- 只推荐清单内的现存技能。
