@@ -7,6 +7,8 @@ Interview the user relentlessly until you reach a shared understanding. Map this
 
 Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
 
+When the runtime offers an interactive question tool (for example `ask_user_question`), ask every choice question through it: one tool question per ❓, the question text carrying the title and context, each named alternative an option whose description gives its cost or what it enables, and the recommended alternative placed first with `(Recommended)` in its label. Questions the tool cannot hold — open questions, a question with only a recommendation like Q2 below, or alternatives beyond the tool's option limit — stay in the text round, and a round can mix both. If a round has more questions than one tool call allows, make consecutive calls in the same round; still wait for every answer before the next round.
+
 Format a round like so:
 
 ❓ **Q1** - **<question title>**: <the question and the context it needs, one or two sentences>
