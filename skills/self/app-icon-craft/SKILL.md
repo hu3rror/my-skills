@@ -14,6 +14,35 @@ The target quality is premium, tactile, and brand-aware. Visual directions may i
 
 Use visual references to extract transferable design principles, not to trace or reproduce another designer's exact icon, mascot, logo, or composition.
 
+## 0. Mandatory preference picker on skill invocation
+
+**When this skill is invoked for a new icon project, begin by asking the user to choose a visual preference.** Do not silently decide that every project should use glass, 3D, or any other default style. The preference picker is the front door to the workflow.
+
+If the user has already stated a clear style preference in the current request or project context, respect it and skip the picker. Otherwise, show this compact menu as the first response:
+
+> **先选一个图标视觉方向**（回复编号即可；也可以选一个主风格 + 一个辅助风格）：
+>
+> 1. **Glass / Liquid Glass** — 透明或磨砂玻璃、折射、干净高光，轻盈、未来感。
+> 2. **Metal / Chrome** — 铬金属、拉丝金属、受控反射，精密、科技、力量感。
+> 3. **Soft 3D / Enamel** — 圆润塑料、珐琅或陶瓷，柔和高光，亲和、精致。
+> 4. **3D Mascot** — 有个性的立体角色，强调轮廓、表情和记忆点。
+> 5. **Skeuomorphic Object** — 把真实物件简化成图标，强调熟悉感和材质细节。
+> 6. **Dimensional Geometry** — 几何体、叠层、切面和空间关系，克制、现代。
+> 7. **Flat / Graphic** — 扁平图形、强轮廓、有限配色，简洁、识别直接。
+> 8. **由你推荐** — 先根据产品定位提出 3 个明显不同的方向，再让我选。
+>
+> 可补充气质偏好，例如「高级、克制」「可爱、活泼」「大胆、鲜艳」「极简、冷静」。如果想混搭，请写成「主风格 + 辅助风格」，例如「2 + 6」。
+
+Picker rules:
+
+- Ask for **one primary style**. Permit at most one secondary style; do not encourage combining several unrelated material systems.
+- Option 8 means the assistant should inspect the product brief and propose three differentiated directions for the user to choose from. It does not mean skipping the user's decision and immediately generating a final icon.
+- If the user chooses a style but gives no mood, palette, or material detail, make a sensible proposal from the product and brand context. Do not ask a long series of follow-up questions.
+- Use project files, product descriptions, logos, screenshots, and brand assets already available in the workspace. Do not ask the user to repeat information already present.
+- After the user chooses, briefly restate the selected preference in one line, then continue to brief interpretation and concept development. Do not ask for a second confirmation unless there is a genuine conflict or a consequential ambiguity.
+- If the user says “surprise me”, “you decide”, or equivalent, act as the art director: recommend a style with a short reason and proceed. Make the choice visible rather than pretending the user selected it.
+- If the skill environment supports a native choice/question UI, use it for this picker. Otherwise, present the numbered menu in plain text. Never imply that a UI control was displayed when it was not.
+
 ## Operating principles
 
 1. **Meaning before decoration.** The icon should express the app's purpose, not merely look attractive.
@@ -82,7 +111,7 @@ Recommend the strongest direction and explain the trade-off. If the user has alr
 
 ## 4. Choose a visual direction
 
-Select a style because it supports the concept, not because it is fashionable. When the user gives no style preference, bias toward a polished, tactile dimensional icon: a simple 3D hero object or expressive mascot, refined material response, deliberate highlights, and soft grounding shadows. Keep the form restrained and the focal point obvious. This is a starting bias, not a rule; choose a flatter or more graphic treatment when it communicates the product better.
+Select a style because it supports the concept, not because it is fashionable. Honor the style selected in the preference picker. Do not override it with a default 3D treatment. If the user chooses “由你推荐” or delegates the decision, use the product semantics, audience, brand assets, and competitive context to recommend a direction. If no preference is available because the interaction environment cannot ask questions, state a provisional recommendation and its reason before proceeding; do not present that recommendation as a user choice.
 
 Useful starting heuristics (not fixed rules):
 
@@ -212,12 +241,13 @@ Avoid: multiple competing focal points, generic stock 3D symbols, excessive glas
 
 ## Response format
 
-For a new icon task, present:
+For a new icon task, use this sequence:
 
-1. **Brief interpretation** — the product meaning and any assumptions.
-2. **Concept options** — three distinct directions with concise rationale and risks.
-3. **Recommendation** — the direction to prototype first and why.
-4. **Prototype and validation** — alternatives generated, small-size/context checks, and observed trade-offs.
-5. **Final deliverables** — assets and the exact files actually created.
+1. **Preference selection** — on first invocation, show the mandatory style picker in Section 0 unless the user has already specified a preference.
+2. **Brief interpretation** — summarize the product meaning, selected style/mood, and any assumptions.
+3. **Concept options** — provide three genuinely distinct concepts. Keep them within the selected style family unless the user explicitly asks to compare styles.
+4. **Recommendation** — recommend the strongest concept and explain the trade-off. The user chooses the concept when the decision is subjective.
+5. **Prototype and validation** — generate alternatives, run small-size/context checks, and report observed trade-offs honestly.
+6. **Final deliverables** — provide assets and the exact files actually created.
 
 For a critique task, lead with the most consequential issue, then give prioritized, actionable fixes. Do not overwhelm the user with cosmetic observations before addressing concept, silhouette, and legibility.
