@@ -62,7 +62,7 @@ copies (migration in ticket #5).
 # -a target silently falls back to copy mode (real dirs, not junctions).
 # CLI version is pinned (map #26): bump it in the my-skills-maintenance
 # distribute branch, never here unpinned.
-npx skills@1.7.2 add hu3rror/my-skills -a universal -s '*' -g -y
+npx skills@1.13.1 add hu3rror/my-skills -a universal -s '*' -g -y
 ```
 
 The distribution chain writes the canonical store, which pi and the other

@@ -36,15 +36,16 @@ chain against input variants (equals-form, misspelled flags) and version
 drift.
 
 ```
-npx skills@1.7.2 add hu3rror/my-skills -a universal -s '*' -g -y
+npx skills@1.13.1 add hu3rror/my-skills -a universal -s '*' -g -y
 ```
 
-**Current pin: 1.7.2** (bumped 2026-10-14 — changelog review found no new
-bugs for this chain's usage; 1.7.2 fixes BOM frontmatter parsing, treats pi
-as a universal agent, adds remove-by-source; #2039 remains unfixed in all
-1.7.x). Bump deliberately when a needed behavior or fix lands — next
-trigger: vercel-labs/skills#2086 merging — and verify with
-`npx skills@<new> --version` first.
+**Current pin: 1.13.1** (bumped 2026-12-30 — changelog review across
+1.7.3–1.13.1 found no regression for this chain's usage; 1.8.0 fixes #2039
+via `util.parseArgs` / PR #2712, and later releases add lock v2 / global lock
+migration, risk-tier audit, centralized option validation, tar v8 and git
+hardening). PR #2086 was closed unmerged; do not wait on it. Bump deliberately
+when a needed behavior or fix lands — verify with `npx skills@<new> --version`,
+`add --help`, `ls -g`, and `check -g --json` first.
 
 ## 3. Verify
 

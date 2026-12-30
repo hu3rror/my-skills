@@ -82,7 +82,15 @@ drops `skillPath` from the lock) is a known failure on this repo.
 > flag shape unchanged; the fixes touch `sync`/`update`, BOM-frontmatter
 > parsing, pi-as-universal, remove-by-source); #2039 stays unfixed (PR #2086
 > open, `mergeable_state: dirty`) and is worked around by space-form flags.
-> Next bump trigger, recorded in the distribute branch: #2086 merging.
+> Next bump trigger recorded then: #2086 merging (superseded — #2086 closed unmerged 2026-10-23; #2039 fixed via PR #2712 in 1.8.0).
+
+> **Updated 2026-12-30**: the pin moved to **1.13.1** — npm `latest` is
+> 1.13.1 (2026-12-29), 15 released versions after 1.7.2. PR #2086 was closed
+> unmerged (2026-10-23); #2039 was fixed by merged PR #2712 (2026-11-10,
+> shipped in 1.8.0) via `util.parseArgs`. Read-only checks with 1.13.1
+> (`--version`, `add --help`, `ls -g`, `check -g --json`) succeeded; the
+> distribution chain keeps space-form flags and `-y` for the 1.12 audit flow.
+> The release command shape is unchanged.
 
 **Sources**: issue JSON/comments/timeline `api.github.com/repos/vercel-labs/skills/issues/2039` (+ `/comments`, `/timeline` — includes PR #2086 state); `https://raw.githubusercontent.com/vercel-labs/skills/main/src/add.ts` (parseAddOptions, verified current); releases API; `https://registry.npmjs.org/skills` and `/skills/1.7.0`; hu3rror/my-skills README.md, PATCHES.md; mattpocock/skills#1012 (timeline cross-ref).
 **Confidence**: High for bug presence and unmerged fix (issue + source + PR state); note main may have moved since my fetch, but PR #2086 being unmerged and the changelogs of v1.5.25–v1.7.0 containing no parser-validation fix support the "still present" reading.
