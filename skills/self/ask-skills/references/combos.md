@@ -12,7 +12,7 @@
 4. `/skill:show-me-your-work` — 用 TSV 记录决策与证据路径。
 5. `/skill:blast-radius` — 运行真实代码，只证明改动安全所依赖的那一个事实。
 6. `/skill:interrogate` — 只保留经执行复现的对抗式发现。
-7. `/skill:code-review`（Standards + Spec 双轴）→ `/skill:pr`。
+7. `/skill:code-review`（Standards + Spec 双轴）→ `/skill:verify-findings` → `/skill:pr`。
 
 代价：小改动会因 `tdd` 的 seam 确认多一次交互。收益：不产出会过期的 spec 文档。
 

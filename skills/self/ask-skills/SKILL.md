@@ -23,6 +23,7 @@ disable-model-invocation: true
 | 复述目标、开工前对齐 | in-your-own-words |
 | 任务模糊或太浅 | sharpen |
 | 审 diff 并写 PR | code-review |
+| 核验 code-review 报告并决定修复 | verify-findings |
 | 性能或数字主张 | benchmark-checklist |
 | 大而模糊的任务 | figure-it-out |
 | 安全 diff 审查 | security-audit |
@@ -44,7 +45,7 @@ disable-model-invocation: true
 - 大型工作与调研：`/skill:wayfinder` `/skill:figure-it-out` `/skill:research`
 - 实现：`/skill:implement` `/skill:tdd` `/skill:correct` `/skill:typescript-best-practices` `/skill:build-the-lever` `/skill:idempotent-operations` `/skill:no-comments` `/skill:no-prose`
 - 验证与排查：`/skill:create-verification-skill` `/skill:maintain-verification-skill` `/skill:create-formal-verification-skill` `/skill:maintain-formal-verification-skill` `/skill:benchmark-checklist` `/skill:blast-radius` `/skill:interrogate` `/skill:show-me-your-work` `/skill:diagnosing-bugs`
-- 评审与交付：`/skill:code-review` `/skill:pr` `/skill:security-audit` `/skill:triage`
+- 评审与交付：`/skill:code-review` `/skill:verify-findings` `/skill:pr` `/skill:security-audit` `/skill:triage`
 - 会话与状态：`/skill:handoff` `/skill:ketchup` `/skill:recall` `/skill:reflect` `/skill:pi-session-search`
 - 写作与表达：`/skill:technical-writing` `/skill:writing-for-agents` `/skill:de-slop` `/skill:kill-ai-slop` `/skill:ste` `/skill:teach` `/skill:ui-visual-polish` `/skill:create-readme` `/skill:zh-encoding` `/skill:reconcile`
 - 仓库与运维：`/skill:setup-repo` `/skill:setup-coding-standards` `/skill:setup-matt-pocock-skills` `/skill:my-skills-maintenance` `/skill:my-pi-extension-maintenance` `/skill:npm-release` `/skill:write-release-notes`
