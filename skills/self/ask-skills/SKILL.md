@@ -41,7 +41,7 @@ disable-model-invocation: true
 ## 技能清单
 
 - 澄清与定义：`/skill:grill-me` `/skill:grilling` `/skill:sharpen` `/skill:in-your-own-words` `/skill:reframe` `/skill:wait-what`
-- 设计：`/skill:domain-modeling` `/skill:codebase-design` `/skill:prototype`
+- 设计：`/skill:domain-modeling` `/skill:codebase-design` `/skill:prototype` `/skill:app-icon-craft`（仅应用图标）
 - 大型工作与调研：`/skill:wayfinder` `/skill:figure-it-out` `/skill:research`
 - 实现：`/skill:implement` `/skill:tdd` `/skill:correct` `/skill:typescript-best-practices` `/skill:build-the-lever` `/skill:idempotent-operations` `/skill:no-comments` `/skill:no-prose`
 - 验证与排查：`/skill:create-verification-skill` `/skill:maintain-verification-skill` `/skill:create-formal-verification-skill` `/skill:maintain-formal-verification-skill` `/skill:benchmark-checklist` `/skill:blast-radius` `/skill:interrogate` `/skill:show-me-your-work` `/skill:diagnosing-bugs`
